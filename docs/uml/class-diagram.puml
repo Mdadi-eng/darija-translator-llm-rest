@@ -1,0 +1,41 @@
+@startuml
+title Class Diagram - translator-service
+skinparam classAttributeIconSize 0
+class Main { +main(args) }
+class AppConfig { +AppConfig() }
+class Config <<utility>> { +port() +geminiApiKey() +geminiModel() +geminiBaseUrl() +authUser() +authPassword() }
+class TranslatorResource <<@Path("/translate")>> {
+  -gemini : GeminiService
+  +translate(TranslationRequest) : Response
+  +translateGet(text, sourceLanguage, script) : Response
+}
+class HealthResource <<@Path("/health")>> { +health() : Map }
+class BasicAuthFilter <<ContainerRequestFilter>> {
+  +filter(ctx)
+  +{static} parseCredentials(header) : String[]
+}
+class CorsFilter <<ContainerResponseFilter>> { +filter(req,res) }
+class GeminiService <<singleton>> {
+  +translate(text, source, script) : String
+  +{static} extractText(json) : String
+  +{static} normalizeScript(s) : String
+}
+class GeminiException
+class TranslationRequest <<record>> { text; sourceLanguage; script }
+class TranslationResponse <<record>> { translation; sourceLanguage; targetLanguage; script; model }
+class ErrorResponse <<record>> { error }
+Exception <|-- GeminiException
+Main --> AppConfig
+AppConfig ..> TranslatorResource : registers
+AppConfig ..> HealthResource : registers
+AppConfig ..> BasicAuthFilter : registers
+AppConfig ..> CorsFilter : registers
+TranslatorResource --> GeminiService
+TranslatorResource ..> TranslationRequest
+TranslatorResource ..> TranslationResponse
+TranslatorResource ..> ErrorResponse
+GeminiService ..> Config
+GeminiService ..> GeminiException
+BasicAuthFilter ..> Config
+BasicAuthFilter ..> ErrorResponse
+@enduml

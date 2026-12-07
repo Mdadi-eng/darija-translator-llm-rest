@@ -1,0 +1,23 @@
+@startuml
+title Sequence - translate selected text
+actor User
+participant "Chrome Extension" as E
+participant "BasicAuthFilter" as F
+participant "TranslatorResource" as R
+participant "GeminiService" as G
+participant "Gemini API" as L
+User -> E : select text, right-click "Translate to Darija"
+E -> E : open side panel, copy & paste selection
+E -> F : POST /api/translate + Authorization: Basic
+alt invalid credentials
+  F --> E : 401 Unauthorized
+else valid
+  F -> R : request (role "translator")
+  R -> G : translate(text, source, script)
+  G -> L : POST generateContent
+  L --> G : candidates[0].content
+  G --> R : Darija text
+  R --> E : 200 {"translation": ...}
+end
+E --> User : show translation (+ read aloud)
+@enduml

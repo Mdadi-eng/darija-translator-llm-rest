@@ -1,0 +1,13 @@
+{
+  "info": { "name": "Darija Translator", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "auth": { "type": "basic", "basic": [ { "key": "username", "value": "admin", "type": "string" }, { "key": "password", "value": "admin123", "type": "string" } ] },
+  "item": [
+    { "name": "Health (public)", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "http://localhost:8080/api/health" } },
+    { "name": "Translate (POST)", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"text\": \"Hello, how are you today?\",\n  \"sourceLanguage\": \"English\",\n  \"script\": \"arabic\"\n}" },
+        "url": "http://localhost:8080/api/translate" } },
+    { "name": "Translate (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/translate?text=Good%20morning&script=latin" } },
+    { "name": "Translate - no credentials (expects 401)", "request": { "auth": { "type": "noauth" }, "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"text\":\"Hello\"}" }, "url": "http://localhost:8080/api/translate" } }
+  ]
+}

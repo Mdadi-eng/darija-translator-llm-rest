@@ -1,0 +1,21 @@
+@startuml
+title Use Case Diagram
+left to right direction
+actor User
+actor "Gemini LLM" as LLM
+rectangle "Darija Translator" {
+  usecase "Translate selected web text" as U1
+  usecase "Translate typed text" as U2
+  usecase "Voice-to-voice translation" as U3
+  usecase "Read translation aloud" as U4
+  usecase "Authenticate (Basic)" as U5
+}
+User --> U1
+User --> U2
+User --> U3
+User --> U4
+U1 ..> U5 : <<include>>
+U2 ..> U5 : <<include>>
+U3 ..> U2 : <<extend>>
+U2 --> LLM
+@enduml

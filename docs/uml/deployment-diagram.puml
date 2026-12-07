@@ -1,0 +1,28 @@
+@startuml
+title Deployment Diagram
+node "User device (browser)" {
+  artifact "Chrome Extension (MV3)\nside panel + context menu" as ext
+}
+node "User device (phone)" {
+  artifact "React Native / Expo app" as rn
+}
+node "Web server (PHP)" {
+  artifact "PHP client (index.php)" as php
+}
+node "User machine (terminal)" {
+  artifact "Python CLI client" as py
+}
+node "Application server" {
+  node "JVM 17 + Grizzly (embedded)" {
+    artifact "darija-translator-service.jar\nJersey / Jakarta REST" as svc
+  }
+}
+cloud "Google" {
+  node "Gemini API" as gem
+}
+ext --> svc : HTTP/JSON + Basic auth
+rn --> svc : HTTP/JSON + Basic auth
+php --> svc : HTTP/JSON + Basic auth
+py --> svc : HTTP/JSON + Basic auth
+svc --> gem : HTTPS generateContent
+@enduml
