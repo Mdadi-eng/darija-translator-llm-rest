@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Darija Translator</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header><h1>🇲🇦 Darija Translator</h1></header>
+
+  <section>
+    <label for="source">Source text</label>
+    <textarea id="source" rows="5" placeholder="Select text on a page, right-click → Translate to Darija, or type here…"></textarea>
+    <div class="row">
+      <select id="lang" title="Source language">
+        <option value="auto">Auto-detect</option>
+        <option value="English">English</option>
+        <option value="French">French</option>
+        <option value="Spanish">Spanish</option>
+        <option value="Modern Standard Arabic">Arabic (MSA)</option>
+      </select>
+      <select id="script" title="Output script">
+        <option value="arabic">Arabic script</option>
+        <option value="latin">Latin (Arabizi)</option>
+      </select>
+    </div>
+    <div class="row">
+      <button id="translate" class="primary">Translate</button>
+      <button id="paste" title="Use the text currently selected on the page">Use selection</button>
+      <button id="mic" title="Speak (voice-to-voice translation)">🎤</button>
+    </div>
+    <select id="micLang" title="Spoken language">
+      <option value="en-US">Speak: English</option>
+      <option value="fr-FR">Speak: French</option>
+      <option value="ar-MA">Speak: Arabic</option>
+      <option value="es-ES">Speak: Spanish</option>
+    </select>
+  </section>
+
+  <section>
+    <label for="result">Darija translation</label>
+    <div id="result" dir="auto" class="result" aria-live="polite"></div>
+    <div class="row">
+      <button id="copy">Copy</button>
+      <button id="speak">🔊 Read aloud</button>
+      <button id="stop">⏹</button>
+    </div>
+    <label class="check"><input type="checkbox" id="autoSpeak" /> Read translation aloud automatically</label>
+  </section>
+
+  <div id="status" role="status"></div>
+
+  <details>
+    <summary>Server settings</summary>
+    <label for="url">REST endpoint base URL</label>
+    <input id="url" type="text" />
+    <label for="user">Username</label>
+    <input id="user" type="text" />
+    <label for="pass">Password</label>
+    <input id="pass" type="password" />
+    <button id="save">Save</button>
+  </details>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+:root { font-family: system-ui, sans-serif; font-size: 14px; color: #1b1b1f; background: #fff; }
+@media (prefers-color-scheme: dark) { :root { color: #e8e8ea; background: #1c1c1f; } textarea, input, select, .result { background: #2a2a2e; color: inherit; border-color: #444; } }
+body { margin: 0; padding: 12px; }
+h1 { font-size: 17px; margin: 0 0 10px; }
+section { margin-bottom: 14px; }
+label { display: block; font-weight: 600; margin: 8px 0 4px; }
+label.check { font-weight: 400; display: flex; gap: 6px; align-items: center; }
+textarea, input[type=text], input[type=password], select { width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid #c4c4cc; border-radius: 6px; font: inherit; }
+.row { display: flex; gap: 6px; margin-top: 6px; }
+.row select { flex: 1; }
+button { padding: 7px 10px; border: 1px solid #c4c4cc; border-radius: 6px; background: #f1f1f4; cursor: pointer; font: inherit; }
+button.primary { background: #c1272d; color: #fff; border-color: #c1272d; flex: 1; }
+button:disabled { opacity: .5; cursor: wait; }
+.result { min-height: 70px; padding: 9px; border: 1px solid #c4c4cc; border-radius: 6px; font-size: 18px; line-height: 1.6; white-space: pre-wrap; background: #fafafc; }
+#status { min-height: 18px; font-size: 12px; color: #666; }
+#status.error { color: #c1272d; }
+details { margin-top: 12px; } summary { cursor: pointer; font-weight: 600; }
